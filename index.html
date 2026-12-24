@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161715">
+<title>Signal — Cuaderno de estudio</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Signal, inicio"><span class="mark">S<span>_</span></span> SIGNAL</a>
+  <span class="edition">CUADERNO DE ESTUDIO / 001</span>
+  <nav aria-label="Navegación principal"><a href="#rutas">Rutas</a><a href="#cuaderno">Cuaderno</a></nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> ARCHIVO DE APRENDIZAJE</div>
+    <h1>Aprende con<br><em>criterio.</em></h1>
+    <p>Un cuaderno compartido para aprender tecnología, avanzar paso a paso y mantener la ética en el centro.</p>
+    <a class="button" href="#rutas">Explorar rutas <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="art-label">FIG. 01 <span> / SIGNAL STUDIES</span></div>
+    <svg viewBox="0 0 360 330" role="presentation">
+      <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#42433c" stroke-width="1"/></pattern></defs>
+      <rect width="360" height="330" fill="url(#grid)"/>
+      <g fill="none" stroke="#e9e84b" stroke-width="5">
+        <path d="M42 228 L127 82 L176 166 L232 69 L320 222"/>
+        <path d="M42 250 L127 104 L176 188 L232 91 L320 244"/>
+        <path d="M42 272 L127 126 L176 210 L232 113 L320 266"/>
+      </g>
+      <circle cx="127" cy="82" r="7" fill="#e9e84b"/><circle cx="232" cy="69" r="7" fill="#e9e84b"/>
+      <path d="M20 20h18m-9 -9v18 M322 304h18m-9 -9v18" stroke="#e9e84b" stroke-width="2"/>
+    </svg>
+    <div class="art-foot">● &nbsp; ESTUDIO VISUAL <span>01 — 03</span></div>
+  </div>
+</section>
+<section id="rutas" class="routes">
+  <div class="section-head"><div><div class="eyebrow dark">ÍNDICE / 01</div><h2>Rutas de estudio</h2></div><span class="count">03 TEMAS</span></div>
+  <div class="cards">
+    <button class="card" data-lesson="principios"><span class="num">01 / PRINCIPIOS</span><strong>Ética y permiso</strong><span>Acuerdos, límites y responsabilidad al aprender.</span><b>Leer ficha ↗</b></button>
+    <button class="card" data-lesson="conceptos"><span class="num">02 / CONCEPTOS</span><strong>Lenguaje técnico</strong><span>Una introducción al vocabulario tecnológico.</span><b>Leer ficha ↗</b></button>
+    <button class="card" data-lesson="notas"><span class="num">03 / MÉTODO</span><strong>Notas de estudio</strong><span>Cómo ordenar preguntas y registrar aprendizajes.</span><b>Leer ficha ↗</b></button>
+  </div>
+</section>
+<section id="cuaderno" class="notebook"><div class="eyebrow dark">ARCHIVO / 02</div><h2>Cuaderno</h2><p>Las fichas están disponibles en esta página. Tu progreso se conserva solo mientras esta pestaña permanezca abierta.</p><p id="progress" aria-live="polite">0 de 3 fichas leídas</p></section>
+</main>
+<dialog id="lesson"><div class="dialog-inner"><button id="close" aria-label="Cerrar ficha">×</button><div class="eyebrow dark" id="lesson-tag"></div><h2 id="lesson-title"></h2><div id="lesson-body"></div><button class="button" id="read">Marcar como leída <span>✓</span></button></div></dialog>
+<footer><span>SIGNAL / CUADERNO DE ESTUDIO</span><span>Hecho para aprender.</span></footer>
+</body>
+</html>
