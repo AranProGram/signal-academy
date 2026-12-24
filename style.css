@@ -1,5 +1,736 @@
-:root{--ink:#161715;--paper:#f0efe7;--yellow:#e9e84b;--muted:#a9aaa0;--line:#b8b8ac;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #e85a32;outline-offset:4px}.top{height:74px;padding:0 6%;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:28px;border-bottom:1px solid #42433c}.brand{font-weight:900;font-size:23px;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}.mark{background:var(--yellow);color:var(--ink);font:900 23px var(--mono);letter-spacing:-4px;padding:5px 9px 5px 5px;transform:skew(-7deg)}.mark span{font-size:15px}.edition,.eyebrow,.num,.count,.art-label,.art-foot,footer{font:600 11px var(--mono);letter-spacing:1.1px}.edition{color:var(--muted);border-left:1px solid #55564b;padding-left:22px}.top nav{margin-left:auto;display:flex;gap:24px;font-size:14px}.top nav a:hover{color:var(--yellow)}.hero{background:var(--ink);color:var(--paper);padding:62px 6% 68px;display:grid;grid-template-columns:1.2fr .8fr;gap:7%;align-items:center;position:relative;border-bottom:9px solid var(--yellow)}.eyebrow{color:var(--yellow);display:flex;align-items:center;gap:10px}.dot{width:9px;height:9px;background:var(--yellow);display:inline-block}h1{font-size:clamp(56px,8.5vw,132px);line-height:.89;letter-spacing:-.085em;margin:28px 0 22px;font-weight:900}h1 em{font-style:normal;color:var(--yellow)}.hero p{font-size:clamp(16px,1.5vw,21px);line-height:1.5;max-width:530px;color:#c5c6ba;margin:0 0 26px}.button{display:inline-flex;align-items:center;gap:24px;background:var(--yellow);color:var(--ink);border:0;padding:14px 19px;font-weight:800;font-size:15px;box-shadow:4px 4px 0 #73732a}.button:hover{background:#ffff83}.art{background:#20211c;border:1px solid #55564b;transform:rotate(1deg);box-shadow:7px 7px 0 #303127;overflow:hidden}.art-label,.art-foot{padding:12px 14px;color:var(--yellow)}.art-label{border-bottom:1px solid #55564b}.art-label span,.art-foot span{color:var(--muted)}.art svg{width:100%;display:block}.art-foot{border-top:1px solid #55564b;display:flex;justify-content:space-between}.routes,.notebook{padding:42px 6%}.dark{color:#55564c}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.section-head h2,.notebook h2,.dialog-inner h2{font-size:clamp(34px,4.2vw,64px);letter-spacing:-.065em;line-height:1;margin:8px 0 0}.count{border:1px solid var(--ink);padding:7px 10px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#e5e4d9;border:1px solid var(--ink);text-align:left;padding:22px;display:flex;flex-direction:column;align-items:start;gap:14px;min-height:190px;box-shadow:3px 3px 0 var(--ink)}.card:hover{background:var(--yellow);transform:translateY(-2px)}.card strong{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.05em;line-height:1}.card>span:not(.num){font-size:15px;line-height:1.4}.card b{font:700 12px var(--mono);margin-top:auto}.notebook{border-top:1px solid var(--line);max-width:100%}.notebook p{max-width:650px;line-height:1.5}.notebook #progress{font:600 13px var(--mono)}footer{background:var(--ink);color:var(--muted);padding:22px 6%;display:flex;justify-content:space-between;gap:12px}dialog{border:1px solid var(--ink);background:var(--paper);color:var(--ink);width:min(560px,92vw);box-shadow:7px 7px 0 var(--ink);padding:0}dialog::backdrop{background:#161715bb}.dialog-inner{padding:32px;position:relative}.dialog-inner h2{padding-right:22px}.dialog-inner p,.dialog-inner li{line-height:1.55}.dialog-inner .button{margin-top:12px}#close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px}
-@media(max-width:700px){.edition{display:none}.top{height:62px}.hero{grid-template-columns:1fr;padding-top:38px;gap:34px}.art{max-width:360px}.cards{grid-template-columns:1fr}.card{min-height:150px}.routes,.notebook{padding-top:30px;padding-bottom:30px}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.brand-logo{display:block;width:40px;height:auto}.footer-logo{display:inline-flex;align-items:center}.footer-logo img{display:block;width:38px;height:auto}footer{align-items:center}footer span{font:600 14px var(--sans);letter-spacing:0;color:var(--paper)}@media(max-width:700px){footer{flex-direction:row}}
+/* Variables de color y tipografía para toda la web. */
+:root {
+  /* Guarda el color oscuro para reutilizarlo. */
+  --ink:#161715;
+  /* Guarda el color claro del fondo. */
+  --paper:#f0efe7;
+  /* Guarda el amarillo de acento. */
+  --yellow:#e9e84b;
+  /* Guarda el color secundario. */
+  --muted:#a9aaa0;
+  /* Guarda el color de las líneas. */
+  --line:#b8b8ac;
+  /* Guarda la familia de letra monoespaciada. */
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  /* Guarda la familia de letra sin remates. */
+  --sans:Arial,Helvetica,sans-serif;
+/* Fin del grupo anterior. */
+}
+
+/* Todos los elementos. */
+* {
+  /* Define cómo se calcula el tamaño de las cajas. */
+  box-sizing:border-box;
+/* Fin del grupo anterior. */
+}
+
+/* Documento completo. */
+html {
+  /* Controla cómo se desplaza la página al seguir enlaces. */
+  scroll-behavior:smooth;
+/* Fin del grupo anterior. */
+}
+
+/* Cuerpo de la página. */
+body {
+  /* Añade espacio exterior alrededor de la caja. */
+  margin:0;
+  /* Define el fondo del elemento. */
+  background:var(--paper);
+  /* Cambia el color del texto. */
+  color:var(--ink);
+  /* Elige la familia de letra. */
+  font-family:var(--sans);
+/* Fin del grupo anterior. */
+}
+
+/* Enlaces. */
+a {
+  /* Cambia el color del texto. */
+  color:inherit;
+  /* Controla adornos como el subrayado. */
+  text-decoration:none;
+/* Fin del grupo anterior. */
+}
+
+/* Botones. */
+button {
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:inherit;
+  /* Cambia la forma del puntero del ratón. */
+  cursor:pointer;
+/* Fin del grupo anterior. */
+}
+
+/* Contorno visible al navegar con el teclado. */
+a:focus-visible,button:focus-visible {
+  /* Dibuja un contorno exterior. */
+  outline:3px solid #e85a32;
+  /* Separa el contorno del borde. */
+  outline-offset:4px;
+/* Fin del grupo anterior. */
+}
+
+/* Cabecera superior. */
+.top {
+  /* Define la altura. */
+  height:74px;
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:0 6%;
+  /* Define el fondo del elemento. */
+  background:var(--ink);
+  /* Cambia el color del texto. */
+  color:var(--paper);
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+  /* Deja espacio entre los elementos. */
+  gap:28px;
+  /* Dibuja el borde inferior. */
+  border-bottom:1px solid #42433c;
+/* Fin del grupo anterior. */
+}
+
+/* Nombre y logo de la cabecera. */
+.brand {
+  /* Controla el grosor de la letra. */
+  font-weight:900;
+  /* Cambia el tamaño de la letra. */
+  font-size:23px;
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:-1.6px;
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+  /* Deja espacio entre los elementos. */
+  gap:10px;
+/* Fin del grupo anterior. */
+}
+
+/* Antigua marca de texto. */
+.mark {
+  /* Define el fondo del elemento. */
+  background:var(--yellow);
+  /* Cambia el color del texto. */
+  color:var(--ink);
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:900 23px var(--mono);
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:-4px;
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:5px 9px 5px 5px;
+  /* Aplica una transformación visual. */
+  transform:skew(-7deg);
+/* Fin del grupo anterior. */
+}
+
+/* Parte pequeña de la antigua marca. */
+.mark span {
+  /* Cambia el tamaño de la letra. */
+  font-size:15px;
+/* Fin del grupo anterior. */
+}
+
+/* Selecciona los elementos indicados para aplicarles estos estilos. */
+.edition,.eyebrow,.num,.count,.art-label,.art-foot,footer {
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:600 11px var(--mono);
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:1.1px;
+/* Fin del grupo anterior. */
+}
+
+/* Etiqueta de edición. */
+.edition {
+  /* Cambia el color del texto. */
+  color:var(--muted);
+  /* Dibuja el borde izquierdo. */
+  border-left:1px solid #55564b;
+  /* Añade espacio interior a la izquierda. */
+  padding-left:22px;
+/* Fin del grupo anterior. */
+}
+
+/* Enlaces de navegación en la cabecera. */
+.top nav {
+  /* Añade espacio exterior a la izquierda. */
+  margin-left:auto;
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Deja espacio entre los elementos. */
+  gap:24px;
+  /* Cambia el tamaño de la letra. */
+  font-size:14px;
+/* Fin del grupo anterior. */
+}
+
+/* Color del enlace al pasar el puntero. */
+.top nav a:hover {
+  /* Cambia el color del texto. */
+  color:var(--yellow);
+/* Fin del grupo anterior. */
+}
+
+/* Presentación principal. */
+.hero {
+  /* Define el fondo del elemento. */
+  background:var(--ink);
+  /* Cambia el color del texto. */
+  color:var(--paper);
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:62px 6% 68px;
+  /* Define cómo se organiza el contenido. */
+  display:grid;
+  /* Define el número y tamaño de las columnas. */
+  grid-template-columns:1.2fr .8fr;
+  /* Deja espacio entre los elementos. */
+  gap:7%;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+  /* Define cómo se coloca el elemento. */
+  position:relative;
+  /* Dibuja el borde inferior. */
+  border-bottom:9px solid var(--yellow);
+/* Fin del grupo anterior. */
+}
+
+/* Etiquetas pequeñas sobre los títulos. */
+.eyebrow {
+  /* Cambia el color del texto. */
+  color:var(--yellow);
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+  /* Deja espacio entre los elementos. */
+  gap:10px;
+/* Fin del grupo anterior. */
+}
+
+/* Cuadrado decorativo de la presentación. */
+.dot {
+  /* Define el ancho. */
+  width:9px;
+  /* Define la altura. */
+  height:9px;
+  /* Define el fondo del elemento. */
+  background:var(--yellow);
+  /* Define cómo se organiza el contenido. */
+  display:inline-block;
+/* Fin del grupo anterior. */
+}
+
+/* Título principal. */
+h1 {
+  /* Cambia el tamaño de la letra. */
+  font-size:clamp(56px,8.5vw,132px);
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:.89;
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:-.085em;
+  /* Añade espacio exterior alrededor de la caja. */
+  margin:28px 0 22px;
+  /* Controla el grosor de la letra. */
+  font-weight:900;
+/* Fin del grupo anterior. */
+}
+
+/* Palabra destacada del título. */
+h1 em {
+  /* Controla si la letra es normal o cursiva. */
+  font-style:normal;
+  /* Cambia el color del texto. */
+  color:var(--yellow);
+/* Fin del grupo anterior. */
+}
+
+/* Párrafo de presentación. */
+.hero p {
+  /* Cambia el tamaño de la letra. */
+  font-size:clamp(16px,1.5vw,21px);
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1.5;
+  /* Limita el ancho máximo. */
+  max-width:530px;
+  /* Cambia el color del texto. */
+  color:#c5c6ba;
+  /* Añade espacio exterior alrededor de la caja. */
+  margin:0 0 26px;
+/* Fin del grupo anterior. */
+}
+
+/* Botones destacados. */
+.button {
+  /* Define cómo se organiza el contenido. */
+  display:inline-flex;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+  /* Deja espacio entre los elementos. */
+  gap:24px;
+  /* Define el fondo del elemento. */
+  background:var(--yellow);
+  /* Cambia el color del texto. */
+  color:var(--ink);
+  /* Dibuja un borde alrededor del elemento. */
+  border:0;
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:14px 19px;
+  /* Controla el grosor de la letra. */
+  font-weight:800;
+  /* Cambia el tamaño de la letra. */
+  font-size:15px;
+  /* Añade una sombra alrededor de la caja. */
+  box-shadow:4px 4px 0 #73732a;
+/* Fin del grupo anterior. */
+}
+
+/* Aspecto del botón al pasar el puntero. */
+.button:hover {
+  /* Define el fondo del elemento. */
+  background:#ffff83;
+/* Fin del grupo anterior. */
+}
+
+/* Marco de la ilustración. */
+.art {
+  /* Define el fondo del elemento. */
+  background:#20211c;
+  /* Dibuja un borde alrededor del elemento. */
+  border:1px solid #55564b;
+  /* Aplica una transformación visual. */
+  transform:rotate(1deg);
+  /* Añade una sombra alrededor de la caja. */
+  box-shadow:7px 7px 0 #303127;
+  /* Controla qué ocurre con el contenido que sobresale. */
+  overflow:hidden;
+/* Fin del grupo anterior. */
+}
+
+/* Etiquetas de la ilustración. */
+.art-label,.art-foot {
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:12px 14px;
+  /* Cambia el color del texto. */
+  color:var(--yellow);
+/* Fin del grupo anterior. */
+}
+
+/* Etiqueta superior de la ilustración. */
+.art-label {
+  /* Dibuja el borde inferior. */
+  border-bottom:1px solid #55564b;
+/* Fin del grupo anterior. */
+}
+
+/* Texto secundario de las etiquetas. */
+.art-label span,.art-foot span {
+  /* Cambia el color del texto. */
+  color:var(--muted);
+/* Fin del grupo anterior. */
+}
+
+/* Dibujo de la presentación. */
+.art svg {
+  /* Define el ancho. */
+  width:100%;
+  /* Define cómo se organiza el contenido. */
+  display:block;
+/* Fin del grupo anterior. */
+}
+
+/* Etiqueta inferior del dibujo. */
+.art-foot {
+  /* Dibuja el borde superior. */
+  border-top:1px solid #55564b;
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Distribuye los elementos a lo largo del eje principal. */
+  justify-content:space-between;
+/* Fin del grupo anterior. */
+}
+
+/* Secciones de rutas y cuaderno. */
+.routes,.notebook {
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:42px 6%;
+/* Fin del grupo anterior. */
+}
+
+/* Etiquetas de color oscuro. */
+.dark {
+  /* Cambia el color del texto. */
+  color:#55564c;
+/* Fin del grupo anterior. */
+}
+
+/* Cabecera de la sección de rutas. */
+.section-head {
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Distribuye los elementos a lo largo del eje principal. */
+  justify-content:space-between;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:end;
+  /* Añade espacio exterior debajo. */
+  margin-bottom:24px;
+/* Fin del grupo anterior. */
+}
+
+/* Títulos de las secciones y de la ventana. */
+.section-head h2,.notebook h2,.dialog-inner h2 {
+  /* Cambia el tamaño de la letra. */
+  font-size:clamp(34px,4.2vw,64px);
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:-.065em;
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1;
+  /* Añade espacio exterior alrededor de la caja. */
+  margin:8px 0 0;
+/* Fin del grupo anterior. */
+}
+
+/* Contador de temas. */
+.count {
+  /* Dibuja un borde alrededor del elemento. */
+  border:1px solid var(--ink);
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:7px 10px;
+/* Fin del grupo anterior. */
+}
+
+/* Rejilla de tarjetas. */
+.cards {
+  /* Define cómo se organiza el contenido. */
+  display:grid;
+  /* Define el número y tamaño de las columnas. */
+  grid-template-columns:repeat(3,1fr);
+  /* Deja espacio entre los elementos. */
+  gap:14px;
+/* Fin del grupo anterior. */
+}
+
+/* Tarjeta de estudio. */
+.card {
+  /* Define el fondo del elemento. */
+  background:#e5e4d9;
+  /* Dibuja un borde alrededor del elemento. */
+  border:1px solid var(--ink);
+  /* Alinea el texto horizontalmente. */
+  text-align:left;
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:22px;
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Decide la dirección de los elementos flexibles. */
+  flex-direction:column;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:start;
+  /* Deja espacio entre los elementos. */
+  gap:14px;
+  /* Establece la altura mínima. */
+  min-height:190px;
+  /* Añade una sombra alrededor de la caja. */
+  box-shadow:3px 3px 0 var(--ink);
+/* Fin del grupo anterior. */
+}
+
+/* Aspecto de una tarjeta al pasar el puntero. */
+.card:hover {
+  /* Define el fondo del elemento. */
+  background:var(--yellow);
+  /* Aplica una transformación visual. */
+  transform:translateY(-2px);
+/* Fin del grupo anterior. */
+}
+
+/* Título destacado de cada tarjeta. */
+.card strong {
+  /* Cambia el tamaño de la letra. */
+  font-size:clamp(22px,2.4vw,36px);
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:-.05em;
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1;
+/* Fin del grupo anterior. */
+}
+
+/* Resumen de la tarjeta, excepto su número. */
+.card>span:not(.num) {
+  /* Cambia el tamaño de la letra. */
+  font-size:15px;
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1.4;
+/* Fin del grupo anterior. */
+}
+
+/* Texto de acción de la tarjeta. */
+.card b {
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:700 12px var(--mono);
+  /* Añade espacio exterior encima. */
+  margin-top:auto;
+/* Fin del grupo anterior. */
+}
+
+/* Sección del cuaderno. */
+.notebook {
+  /* Dibuja el borde superior. */
+  border-top:1px solid var(--line);
+  /* Limita el ancho máximo. */
+  max-width:100%;
+/* Fin del grupo anterior. */
+}
+
+/* Párrafos del cuaderno. */
+.notebook p {
+  /* Limita el ancho máximo. */
+  max-width:650px;
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1.5;
+/* Fin del grupo anterior. */
+}
+
+/* Contador de fichas leídas. */
+.notebook #progress {
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:600 13px var(--mono);
+/* Fin del grupo anterior. */
+}
+
+/* Pie de página. */
+footer {
+  /* Define el fondo del elemento. */
+  background:var(--ink);
+  /* Cambia el color del texto. */
+  color:var(--muted);
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:22px 6%;
+  /* Define cómo se organiza el contenido. */
+  display:flex;
+  /* Distribuye los elementos a lo largo del eje principal. */
+  justify-content:space-between;
+  /* Deja espacio entre los elementos. */
+  gap:12px;
+/* Fin del grupo anterior. */
+}
+
+/* Ventana emergente. */
+dialog {
+  /* Dibuja un borde alrededor del elemento. */
+  border:1px solid var(--ink);
+  /* Define el fondo del elemento. */
+  background:var(--paper);
+  /* Cambia el color del texto. */
+  color:var(--ink);
+  /* Define el ancho. */
+  width:min(560px,92vw);
+  /* Añade una sombra alrededor de la caja. */
+  box-shadow:7px 7px 0 var(--ink);
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:0;
+/* Fin del grupo anterior. */
+}
+
+/* Fondo detrás de la ventana emergente. */
+dialog::backdrop {
+  /* Define el fondo del elemento. */
+  background:#161715bb;
+/* Fin del grupo anterior. */
+}
+
+/* Interior de la ventana. */
+.dialog-inner {
+  /* Añade espacio interior entre el borde y el contenido. */
+  padding:32px;
+  /* Define cómo se coloca el elemento. */
+  position:relative;
+/* Fin del grupo anterior. */
+}
+
+/* Título de la ventana emergente. */
+.dialog-inner h2 {
+  /* Añade espacio interior a la derecha. */
+  padding-right:22px;
+/* Fin del grupo anterior. */
+}
+
+/* Párrafos y puntos de lista de la ventana. */
+.dialog-inner p,.dialog-inner li {
+  /* Ajusta la altura de cada línea de texto. */
+  line-height:1.55;
+/* Fin del grupo anterior. */
+}
+
+/* Botón dentro de la ventana. */
+.dialog-inner .button {
+  /* Añade espacio exterior encima. */
+  margin-top:12px;
+/* Fin del grupo anterior. */
+}
+
+/* Botón para cerrar la ventana. */
+#close {
+  /* Define cómo se coloca el elemento. */
+  position:absolute;
+  /* Ajusta la distancia al lado derecho. */
+  right:14px;
+  /* Ajusta la distancia al borde superior. */
+  top:10px;
+  /* Dibuja un borde alrededor del elemento. */
+  border:0;
+  /* Define el fondo del elemento. */
+  background:none;
+  /* Cambia el tamaño de la letra. */
+  font-size:28px;
+/* Fin del grupo anterior. */
+}
+
+/* Aplica estos estilos solo a pantallas de hasta 700 píxeles. */
+@media(max-width:700px) {
+  /* Etiqueta de edición. */
+  .edition {
+    /* Define cómo se organiza el contenido. */
+    display:none;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Cabecera superior. */
+  .top {
+    /* Define la altura. */
+    height:62px;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Presentación principal. */
+  .hero {
+    /* Define el número y tamaño de las columnas. */
+    grid-template-columns:1fr;
+    /* Añade espacio interior arriba. */
+    padding-top:38px;
+    /* Deja espacio entre los elementos. */
+    gap:34px;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Marco de la ilustración. */
+  .art {
+    /* Limita el ancho máximo. */
+    max-width:360px;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Rejilla de tarjetas. */
+  .cards {
+    /* Define el número y tamaño de las columnas. */
+    grid-template-columns:1fr;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Tarjeta de estudio. */
+  .card {
+    /* Establece la altura mínima. */
+    min-height:150px;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Secciones de rutas y cuaderno. */
+  .routes,.notebook {
+    /* Añade espacio interior arriba. */
+    padding-top:30px;
+    /* Añade espacio interior abajo. */
+    padding-bottom:30px;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Pie de página. */
+  footer {
+    /* Decide la dirección de los elementos flexibles. */
+    flex-direction:column;
+  /* Fin del grupo anterior. */
+  }
+
+/* Fin del grupo anterior. */
+}
+
+/* Respeta la preferencia del usuario de reducir el movimiento. */
+@media(prefers-reduced-motion:reduce) {
+  /* Documento completo. */
+  html {
+    /* Controla cómo se desplaza la página al seguir enlaces. */
+    scroll-behavior:auto;
+  /* Fin del grupo anterior. */
+  }
+
+  /* Todos los elementos. */
+  * {
+    /* Define cómo se anima un cambio de estilo. */
+    transition:none!important;
+  /* Fin del grupo anterior. */
+  }
+
+/* Fin del grupo anterior. */
+}
+
+/* Logo de la cabecera. */
+.brand-logo {
+  /* Define cómo se organiza el contenido. */
+  display:block;
+  /* Define el ancho. */
+  width:40px;
+  /* Define la altura. */
+  height:auto;
+/* Fin del grupo anterior. */
+}
+
+/* Enlace del logo del pie. */
+.footer-logo {
+  /* Define cómo se organiza el contenido. */
+  display:inline-flex;
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+/* Fin del grupo anterior. */
+}
+
+/* Imagen del logo del pie. */
+.footer-logo img {
+  /* Define cómo se organiza el contenido. */
+  display:block;
+  /* Define el ancho. */
+  width:38px;
+  /* Define la altura. */
+  height:auto;
+/* Fin del grupo anterior. */
+}
+
+/* Pie de página. */
+footer {
+  /* Alinea los elementos en el eje transversal. */
+  align-items:center;
+/* Fin del grupo anterior. */
+}
+
+/* Nombre del pie de página. */
+footer span {
+  /* Define tamaño, peso y familia de letra juntos. */
+  font:600 14px var(--sans);
+  /* Ajusta el espacio entre letras. */
+  letter-spacing:0;
+  /* Cambia el color del texto. */
+  color:var(--paper);
+/* Fin del grupo anterior. */
+}
+
+/* Aplica estos estilos solo a pantallas de hasta 700 píxeles. */
+@media(max-width:700px) {
+  /* Pie de página. */
+  footer {
+    /* Decide la dirección de los elementos flexibles. */
+    flex-direction:row;
+  /* Fin del grupo anterior. */
+  }
+
+/* Fin del grupo anterior. */
+}
+
