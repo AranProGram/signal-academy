@@ -734,3 +734,113 @@ footer span {
 /* Fin del grupo anterior. */
 }
 
+
+/* Navegación legal del pie y enlaces de las páginas nuevas. */
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+.footer-links a:hover, .legal-nav a:hover {
+  text-decoration: underline;
+}
+.top nav a[aria-current="page"] {
+  color: var(--yellow);
+}
+/* Área de lectura de las páginas interiores. */
+.subpage {
+  min-height: 65vh;
+  padding: 48px 6% 64px;
+}
+.subpage h1 {
+  font-size: clamp(52px, 8vw, 110px);
+}
+.intro, .legal-page p {
+  max-width: 720px;
+  line-height: 1.6;
+}
+.contact-form {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 28px;
+}
+.contact-form label {
+  font-weight: 700;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: #e5e4d9;
+  color: var(--ink);
+  padding: 12px;
+  font: 16px var(--sans);
+  border-radius: 0;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-form .button {
+  justify-self: start;
+}
+.contact-form .button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.form-note, #form-status {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.form-note a, .legal-page p a {
+  text-decoration: underline;
+}
+.legal-nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.legal-page section {
+  max-width: 760px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.legal-page h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -.05em;
+  margin: 0;
+}
+/* Perspectiva y giro suave al entrar en pantalla. */
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) translateY(28px) rotateX(7deg);
+  transform-origin: center top;
+  transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: perspective(900px) translateY(0) rotateX(0);
+}
+.art {
+  animation: art-enter .9s ease both;
+}
+@keyframes art-enter {
+  from { opacity: 0; transform: perspective(900px) rotateY(-12deg) translateY(14px); }
+  to { opacity: 1; transform: rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .art { animation: none; }
+}
+@media (max-width: 700px) {
+  .top { gap: 12px; padding: 0 4%; }
+  .top nav { gap: 12px; font-size: 13px; }
+  .top .brand { font-size: 19px; gap: 5px; }
+  .top .brand-logo { width: 32px; }
+  footer { flex-wrap: wrap; }
+}
+/* Mantiene visible un elemento animado cuando recibe el foco del teclado. */
+.reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
