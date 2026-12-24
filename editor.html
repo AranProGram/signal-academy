@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161715">
+  <title>Editor visual — Signal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="editor.css">
+  <script src="content.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt=""> SIGNAL</a>
+    <span class="edition">EDITOR VISUAL</span>
+    <nav aria-label="Navegación principal"><a href="index.html">Volver a la web</a></nav>
+  </header>
+  <main class="editor-page">
+    <div class="eyebrow dark">TALLER / EDITOR</div>
+    <h1>Editor visual</h1>
+    <p class="editor-intro">Cambia la portada y las fichas desde aquí. Tu borrador se guarda en este navegador.</p>
+    <div class="editor-actions">
+      <a class="button" id="preview-link" href="index.html?preview=1" target="_blank" rel="noopener">Vista previa ↗</a>
+      <button type="button" id="export">Descargar cambios</button>
+      <button type="button" id="import-button">Importar archivo</button>
+      <input type="file" id="import-file" accept=".js,application/javascript,text/javascript" hidden>
+      <button type="button" id="reset">Restaurar publicado</button>
+    </div>
+    <p id="editor-status" role="status" aria-live="polite"></p>
+    <div class="editor-layout">
+      <aside class="editor-sidebar">
+        <h2>Contenido</h2>
+        <div id="editor-list"></div>
+        <button type="button" id="add">+ Añadir sección</button>
+      </aside>
+      <section class="editor-panel">
+        <h2 id="panel-title">Portada</h2>
+        <div id="home-fields" class="editor-fields">
+          <label for="edit-headline">Primera línea del título</label>
+          <input id="edit-headline" maxlength="60">
+          <label for="edit-highlight">Palabra destacada</label>
+          <input id="edit-highlight" maxlength="60">
+          <label for="edit-intro">Texto de presentación</label>
+          <textarea id="edit-intro" rows="4" maxlength="500"></textarea>
+        </div>
+        <div id="section-fields" class="editor-fields" hidden>
+          <label for="edit-category">Categoría</label>
+          <input id="edit-category" maxlength="35">
+          <label for="edit-title">Título de la ficha</label>
+          <input id="edit-title" maxlength="80">
+          <label for="edit-summary">Resumen de la tarjeta</label>
+          <textarea id="edit-summary" rows="3" maxlength="200"></textarea>
+          <label for="edit-body">Contenido de la ficha</label>
+          <textarea id="edit-body" rows="10" maxlength="30000"></textarea>
+          <small>Deja una línea vacía para separar párrafos.</small>
+          <div class="editor-actions">
+            <button type="button" id="up">↑ Subir</button>
+            <button type="button" id="down">↓ Bajar</button>
+            <button type="button" id="remove">Eliminar ficha</button>
+          </div>
+        </div>
+        <div class="mini-preview">
+          <div class="eyebrow dark">VISTA RÁPIDA</div>
+          <strong id="mini-title"></strong>
+          <p id="mini-text"></p>
+        </div>
+      </section>
+    </div>
+    <section class="publish-help">
+      <h2>Publicar en la web</h2>
+      <p>Descarga los cambios y sube el archivo <strong>content.js</strong> a la raíz del repositorio de GitHub, sustituyendo el anterior. GitHub Pages publicará la nueva versión después del commit.</p>
+      <a href="https://github.com/AranProGram/signal-academy/upload/main" target="_blank" rel="noopener">Abrir subida de archivos en GitHub ↗</a>
+      <p>El editor no publica automáticamente. Cualquier visitante puede crear su propio borrador local, pero publicar requiere acceso al repositorio.</p>
+    </section>
+  </main>
+  <footer>
+    <a class="footer-logo" href="index.html"><img src="logo.svg" alt="Signal, inicio"></a>
+    <nav class="footer-links" aria-label="Información legal">
+      <a href="legal.html#terminos">Términos y condiciones</a>
+      <a href="legal.html#privacidad">Privacidad</a>
+    </nav>
+    <span>Arán Alfaro</span>
+  </footer>
+</body>
+</html>
