@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-label="Signal Academy — Cuaderno de estudio">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#42433c" stroke-width="1"/></pattern>
+    <pattern id="stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="16" fill="#e9e84b"/></pattern>
+  </defs>
+  <rect width="1000" height="300" fill="#161715"/>
+  <path d="M630 0h370v300H630z" fill="url(#grid)"/>
+  <path d="M0 290h1000v10H0z" fill="url(#stripe)"/>
+  <g font-family="monospace" font-size="13" letter-spacing="2" fill="#a9aaa0">
+    <text x="42" y="36">SIGNAL / STUDY ARCHIVE</text><text x="810" y="36">FIG. 01</text>
+  </g>
+  <path fill="#e9e84b" d="M42 63h64l-7 42H35z"/>
+  <path fill="#161715" d="M76 71H60l-3 13h13l-1 5H55l-1 6h20l4-16H64l1-3h10zM79 90h15l-1 5H78z"/>
+  <text x="42" y="177" fill="#f0efe7" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="68" letter-spacing="-4">SIGNAL</text>
+  <text x="43" y="219" fill="#e9e84b" font-family="monospace" font-size="20" letter-spacing="3">CUADERNO DE ESTUDIO</text>
+  <g fill="none" stroke="#e9e84b" stroke-width="5">
+    <path d="M650 211l82-139 48 86 55-95 110 150"/>
+    <path d="M650 231l82-139 48 86 55-95 110 150"/>
+    <path d="M650 251l82-139 48 86 55-95 110 150"/>
+  </g>
+  <g fill="#e9e84b"><circle cx="732" cy="72" r="6"/><circle cx="835" cy="63" r="6"/></g>
+</svg>
