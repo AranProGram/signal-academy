@@ -1,0 +1,117 @@
+/* Espacio de trabajo del editor. */
+.editor-page {
+  padding: 38px 6% 60px;
+  min-height: 70vh;
+}
+.editor-page h1 {
+  font-size: clamp(48px, 7vw, 100px);
+}
+.editor-intro, .publish-help p {
+  max-width: 760px;
+  line-height: 1.55;
+}
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.editor-actions button, .editor-sidebar button {
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  background: #e5e4d9;
+  color: var(--ink);
+  font-weight: 700;
+}
+.editor-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+#editor-status {
+  min-height: 1.5em;
+  font: 13px var(--mono);
+}
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr);
+  border: 1px solid var(--ink);
+  background: #e5e4d9;
+}
+.editor-sidebar, .editor-panel {
+  padding: 22px;
+}
+.editor-sidebar {
+  border-right: 1px solid var(--ink);
+}
+.editor-sidebar h2, .editor-panel h2, .publish-help h2 {
+  margin: 0 0 18px;
+  letter-spacing: -.04em;
+}
+#editor-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#editor-list button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#editor-list button[aria-pressed="true"] {
+  background: var(--yellow);
+}
+.editor-fields {
+  display: grid;
+  gap: 10px;
+}
+.editor-fields[hidden] {
+  display: none;
+}
+.editor-fields label {
+  font-weight: 700;
+  margin-top: 6px;
+}
+.editor-fields input, .editor-fields textarea {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px;
+  font: 16px var(--sans);
+}
+.editor-fields textarea {
+  resize: vertical;
+}
+.mini-preview {
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.mini-preview strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 10px;
+}
+.publish-help {
+  margin-top: 32px;
+}
+.publish-help a, .preview-notice a {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+  .editor-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .top:has(nav a[href="editor.html"]) {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
