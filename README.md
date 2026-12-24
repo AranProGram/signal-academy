@@ -34,7 +34,7 @@ Abre `index.html` en el navegador. No hace falta instalar dependencias.
 
 ## Privacidad
 
-La web no incorpora cookies, analítica ni peticiones a servicios externos. El progreso se mantiene en memoria y se reinicia al recargar. GitHub Pages puede registrar datos técnicos según sus políticas.
+La web no incorpora cookies ni analítica propias. El progreso se mantiene en memoria y se reinicia al recargar. Al activar el formulario, sus mensajes se enviarán al proveedor configurado. GitHub Pages puede registrar datos técnicos según sus políticas.
 
 ---
 
@@ -47,3 +47,7 @@ La web no incorpora cookies, analítica ni peticiones a servicios externos. El p
 ## Editar la web
 
 Consulta la [guía para principiantes](./GUIA.md) para cambiar textos, colores y fichas. Los archivos incluyen comentarios en español.
+
+## Contacto y páginas legales
+
+La sección de contacto está preparada y pendiente de configurar. Consulta la [guía](./GUIA.md#activar-el-formulario-de-contacto) antes de activarla.
