@@ -844,3 +844,28 @@ footer span {
   opacity: 1;
   transform: none;
 }
+
+/* Estilos compartidos por el editor y la vista previa. */
+.preview-notice {
+  background: var(--yellow);
+  padding: 10px 6%;
+  font: 600 13px var(--mono);
+}
+.lesson-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.card strong, .card span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .top:has(nav a[href="editor.html"]) {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
