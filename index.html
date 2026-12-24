@@ -14,6 +14,7 @@
   <!-- Carga el archivo que define los colores y el diseño. -->
   <link rel="stylesheet" href="style.css">
   <!-- Carga las funciones interactivas después de leer el HTML. -->
+  <script src="content.js" defer></script>
   <script src="app.js" defer></script>
   <!-- Activa las animaciones al desplazarse. -->
   <script src="motion.js" defer></script>
@@ -39,6 +40,7 @@
       <a href="#cuaderno">Cuaderno</a>
       <!-- Abre la página de contacto. -->
       <a href="contacto.html">Contacto</a>
+      <a href="editor.html">Editor</a>
     </nav>
   </header>
   <!-- Contiene el contenido principal de la página. -->
@@ -55,9 +57,9 @@
           ARCHIVO DE APRENDIZAJE
         </div>
         <!-- Título principal. br introduce un salto de línea. -->
-        <h1>Aprende con<br><em>criterio.</em></h1>
+        <h1><span id="home-headline">Aprende con</span><br><em id="home-highlight">criterio.</em></h1>
         <!-- Párrafo de presentación. -->
-        <p>Un cuaderno compartido para aprender tecnología, avanzar paso a paso y mantener la ética en el centro.</p>
+        <p id="home-intro">Un cuaderno compartido para aprender tecnología, avanzar paso a paso y mantener la ética en el centro.</p>
         <!-- Botón visual que en realidad es un enlace a las rutas. -->
         <a class="button" href="#rutas">Explorar rutas <span aria-hidden="true">↗</span></a>
       </div>
@@ -109,44 +111,11 @@
           <h2>Rutas de estudio</h2>
         </div>
         <!-- Número de temas mostrados. Actualízalo si añades fichas. -->
-        <span class="count">03 TEMAS</span>
+        <span class="count" id="section-count">03 TEMAS</span>
       </div>
-      <!-- Contenedor que organiza las tarjetas en columnas. -->
-      <div class="cards">
-        <!-- data-lesson conecta esta tarjeta con "principios" en app.js. -->
-        <button class="card" data-lesson="principios">
-          <!-- Número y categoría de la ficha. -->
-          <span class="num">01 / PRINCIPIOS</span>
-          <!-- Nombre destacado de la ficha. -->
-          <strong>Ética y permiso</strong>
-          <!-- Resumen visible antes de abrirla. -->
-          <span>Acuerdos, límites y responsabilidad al aprender.</span>
-          <!-- Texto que invita a abrir la ficha. -->
-          <b>Leer ficha ↗</b>
-        </button>
-        <!-- Tarjeta conectada con "conceptos" en app.js. -->
-        <button class="card" data-lesson="conceptos">
-          <!-- Número y categoría de esta ficha. -->
-          <span class="num">02 / CONCEPTOS</span>
-          <!-- Título de esta ficha. -->
-          <strong>Lenguaje técnico</strong>
-          <!-- Resumen de esta ficha. -->
-          <span>Una introducción al vocabulario tecnológico.</span>
-          <!-- Texto del botón. -->
-          <b>Leer ficha ↗</b>
-        </button>
-        <!-- Tarjeta conectada con "notas" en app.js. -->
-        <button class="card" data-lesson="notas">
-          <!-- Número y categoría de esta ficha. -->
-          <span class="num">03 / MÉTODO</span>
-          <!-- Título de esta ficha. -->
-          <strong>Notas de estudio</strong>
-          <!-- Resumen de esta ficha. -->
-          <span>Cómo ordenar preguntas y registrar aprendizajes.</span>
-          <!-- Texto del botón. -->
-          <b>Leer ficha ↗</b>
-        </button>
-      </div>
+      <!-- app.js crea las tarjetas a partir del contenido publicado. -->
+      <div class="cards" id="section-cards"></div>
+      <noscript>Activa JavaScript para ver las fichas de estudio.</noscript>
     </section>
     <!-- Apartado donde se muestra el progreso de lectura. -->
     <section id="cuaderno" class="notebook">
