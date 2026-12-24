@@ -42,3 +42,17 @@ El logo SVG tiene su propio color escrito dentro de `logo.svg`.
 Abre `index.html` en tu navegador. Si trabajas desde GitHub, guarda los cambios con un commit y espera a que GitHub Pages vuelva a publicar la web.
 
 Si añades tarjetas, actualiza también el contador de temas y el total de fichas de lectura en `index.html` y `app.js`.
+
+## Animaciones
+
+`motion.js` observa cuándo aparecen las secciones. En `style.css`, busca `/* Perspectiva y giro suave` para cambiar la duración o el giro. La web respeta la preferencia del dispositivo de reducir movimiento.
+
+## Activar el formulario de contacto
+
+1. Crea un formulario en [Formspree](https://formspree.io/) y configura allí tu correo destinatario. Verifica la dirección si el servicio lo solicita.
+2. Copia la URL pública del formulario, con formato `https://formspree.io/f/IDENTIFICADOR`.
+3. Abre `contacto.js` y pega esa URL entre las comillas de `formEndpoint`. No escribas tu correo personal en el repositorio.
+4. Antes de activar el formulario, completa y revisa `legal.html` según tu situación. Confirma la base jurídica, el plazo de conservación, los proveedores y las transferencias aplicables.
+5. Guarda los cambios en GitHub. Cuando se publique la web, envía un mensaje de prueba y comprueba su recepción.
+
+Formspree recibirá los datos enviados y puede conservar las respuestas según su configuración y condiciones. Revisa esas opciones en su panel. El formulario permanece desactivado mientras la URL esté vacía.
