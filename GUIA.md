@@ -56,3 +56,13 @@ Si añades tarjetas, actualiza también el contador de temas y el total de ficha
 5. Guarda los cambios en GitHub. Cuando se publique la web, envía un mensaje de prueba y comprueba su recepción.
 
 Formspree recibirá los datos enviados y puede conservar las respuestas según su configuración y condiciones. Revisa esas opciones en su panel. El formulario permanece desactivado mientras la URL esté vacía.
+
+## Editor visual
+
+1. Abre «Editor» en la web.
+2. Cambia la portada o selecciona una ficha. Puedes añadir, mover y eliminar fichas.
+3. Usa «Vista previa» para ver el borrador en la web.
+4. Pulsa «Descargar cambios». Se descargará `content.js`.
+5. Abre el enlace de subida a GitHub del editor y sube ese archivo a la raíz del repositorio. Confirma el commit para publicar.
+
+El borrador se guarda en el navegador. La web pública cambia después de subir el archivo y de que GitHub Pages termine de publicarlo. Puedes importar un archivo exportado para continuar editándolo.
