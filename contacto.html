@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- Ajustes de idioma y tamaño para móviles. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161715">
+  <title>Contacto — Signal</title>
+  <!-- Reutiliza el diseño y las animaciones de la web. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+  <script src="contacto.js" defer></script>
+</head>
+<body>
+  <!-- Cabecera compartida con la página principal. -->
+  <header class="top">
+    <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt=""> SIGNAL</a>
+    <span class="edition">CUADERNO DE ESTUDIO / 001</span>
+    <nav aria-label="Navegación principal">
+      <a href="index.html#rutas">Rutas</a>
+      <a href="index.html#cuaderno">Cuaderno</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
+    </nav>
+  </header>
+  <main class="subpage">
+    <div class="eyebrow dark">MENSAJES / 03</div>
+    <h1>Contacto</h1>
+    <p class="intro">¿Una duda o una sugerencia? Escribe tu mensaje aquí.</p>
+    <!-- El formulario recoge solo los datos necesarios para responder. -->
+    <form class="contact-form" id="contact-form">
+      <label for="contact-name">Nombre</label>
+      <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+      <label for="contact-email">Tu correo</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="contact-message">Mensaje</label>
+      <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+      <!-- El enlace permite leer la información antes de enviar. -->
+      <p class="form-note">Arán Alfaro usará estos datos para responder a tu consulta. Consulta la <a href="legal.html#privacidad">información de privacidad</a>.</p>
+      <button class="button" type="submit" id="send" disabled>Enviar mensaje <span aria-hidden="true">↗</span></button>
+      <!-- aria-live anuncia el resultado a lectores de pantalla. -->
+      <p id="form-status" role="status" aria-live="polite">Formulario pendiente de activación.</p>
+      <noscript>Activa JavaScript para utilizar el formulario cuando esté disponible.</noscript>
+    </form>
+  </main>
+  <footer>
+    <a class="footer-logo" href="index.html"><img src="logo.svg" alt="Signal, inicio"></a>
+    <nav class="footer-links" aria-label="Información legal">
+      <a href="legal.html#terminos">Términos</a>
+      <a href="legal.html#privacidad">Privacidad</a>
+    </nav>
+    <span>Arán Alfaro</span>
+  </footer>
+</body>
+</html>
