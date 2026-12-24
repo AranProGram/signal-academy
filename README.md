@@ -43,3 +43,7 @@ La web no incorpora cookies, analítica ni peticiones a servicios externos. El p
   <br>
   <sub>Arán Alfaro</sub>
 </div>
+
+## Editar la web
+
+Consulta la [guía para principiantes](./GUIA.md) para cambiar textos, colores y fichas. Los archivos incluyen comentarios en español.
