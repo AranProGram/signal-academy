@@ -1,11 +1,45 @@
-# Signal
+<div align="center">
+  <a href="https://aranprogram.github.io/signal-academy/">
+    <img src="./banner.svg" alt="Signal — Cuaderno de estudio" width="100%">
+  </a>
+  <p><a href="https://aranprogram.github.io/signal-academy/"><strong>↗ Abrir Signal Academy</strong></a></p>
+  <p>Un cuaderno de estudio en español, con rutas breves y fichas interactivas.</p>
+</div>
 
-Cuaderno de estudio estático en español. Abre `index.html` en el navegador para verlo localmente.
+---
 
-## GitHub Pages
+## El proyecto
 
-Publica estos archivos en la raíz de un repositorio. En Settings → Pages, selecciona Deploy from a branch, la rama principal y / (root).
+Signal reúne apuntes de aprendizaje en una web ligera con estética editorial urbana. La navegación funciona en móvil y escritorio.
 
-La página no incluye analítica, cookies ni solicitudes a servicios externos. El progreso de lectura vive en memoria y se reinicia al recargar. El proveedor de alojamiento puede registrar datos técnicos según sus propias políticas.
+## Contenido
 
-Las fichas se editan en el objeto `lessons` de `app.js`. Esta versión contiene únicamente material conceptual.
+- **Ética y permiso** — acuerdos y responsabilidad.
+- **Lenguaje técnico** — vocabulario tecnológico básico.
+- **Notas de estudio** — un método para organizar lo aprendido.
+
+## Estructura
+
+| Archivo | Función |
+| --- | --- |
+| `index.html` | Página principal |
+| `style.css` | Diseño y adaptación a pantallas |
+| `app.js` | Fichas y progreso temporal |
+| `logo.svg` | Identidad visual |
+| `banner.svg` | Cabecera de este README |
+
+## Uso local
+
+Abre `index.html` en el navegador. No hace falta instalar dependencias.
+
+## Privacidad
+
+La web no incorpora cookies, analítica ni peticiones a servicios externos. El progreso se mantiene en memoria y se reinicia al recargar. GitHub Pages puede registrar datos técnicos según sus políticas.
+
+---
+
+<div align="center">
+  <img src="./logo.svg" alt="Signal" width="32">
+  <br>
+  <sub>Arán Alfaro</sub>
+</div>
