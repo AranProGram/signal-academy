@@ -869,3 +869,18 @@ footer span {
     padding-bottom: 12px;
   }
 }
+
+#lesson-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+#lesson-body h3 {
+  margin: 1.6rem 0 .4rem;
+  font-size: 1.1rem;
+}
+#lesson-body a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
