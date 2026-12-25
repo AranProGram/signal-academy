@@ -58,15 +58,10 @@ content.sections.forEach((section, index) => {
     document.querySelector('#lesson-title').textContent = section.title;
     const body = document.querySelector('#lesson-body');
     body.replaceChildren();
-    // Los saltos dobles de línea separan párrafos.
-    section.body.split(/\n\s*\n/).forEach(part => {
-      const paragraph = document.createElement('p');
-      paragraph.className = 'lesson-text';
-      paragraph.textContent = part;
-      body.append(paragraph);
-    });
+    renderLesson(body, section);
     document.querySelector('#read').textContent = read.has(current) ? 'Cerrar ficha' : 'Marcar como leída ✓';
     dialog.showModal();
+    dialog.scrollTop = 0;
   });
   cards.append(button);
 });
@@ -79,3 +74,39 @@ document.querySelector('#read').addEventListener('click', () => {
   updateProgress();
   dialog.close();
 });
+
+// El editor conserva texto plano. Solo se admiten enlaces HTTPS e imágenes locales conocidas.
+function renderLesson(body, section) {
+  function addImage(src, alt) {
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = alt;
+    body.append(image);
+  }
+
+  if (section.id === 'autores') addImage('autores.png', '');
+  if (section.id === 'ctf') addImage('rutas.png', '');
+
+  for (const part of section.body.split(/\n\s*\n/)) {
+    if (part === '![Particiones de disco en lsblk](particiones.png)') {
+      addImage('particiones.png', 'lsblk muestra los discos sda y sdb con sus particiones.');
+      continue;
+    }
+    const heading = part.startsWith('## ');
+    const block = document.createElement(heading ? 'h3' : 'p');
+    block.className = 'lesson-text';
+    const value = heading ? part.slice(3) : part;
+    let offset = 0;
+    for (const match of value.matchAll(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g)) {
+      const link = document.createElement('a');
+      link.textContent = match[1];
+      link.href = match[2];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      block.append(value.slice(offset, match.index), link);
+      offset = match.index + match[0].length;
+    }
+    block.append(value.slice(offset));
+    body.append(block);
+  }
+}
